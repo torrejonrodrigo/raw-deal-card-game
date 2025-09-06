@@ -24,6 +24,7 @@ export interface Card {
   permanent?: boolean;
   throwback?: boolean;
   effects?: CardEffect[];
+  subtype?: 'Strike' | 'Grapple' | 'Submission' | 'High Risk' | 'Trademark Finisher';
 }
 
 export interface Player {
@@ -37,12 +38,56 @@ export interface Player {
   backstageArea: Card[];
   fortitudeRating: number;
   arsenalIndex: number;
+  superstarCard?: Card;
 }
 
-export interface GameState {  
+export interface GameState {
   players: Player[];
   currentPlayerId: string;
   turnNumber: number;
   phase: 'PreMatch' | 'Main' | 'End';
-  gameId?: number;
+  gameId?: string;
+  isGameOver?: boolean;
+  winner?: string;
 }
+
+// Sample cards for testing and deck building
+export const SAMPLE_CARDS: Card[] = [
+  {
+    id: 'kick-1',
+    title: 'Kick',
+    type: 'Maneuver',
+    fortitudeValue: 0,
+    damageValue: 3,
+    cardText: 'Perform a basic kick attack. Can be played after a successful pinning maneuver.',
+    subtype: 'Strike'
+  },
+  {
+    id: 'brass-nuks-shot-1',
+    title: "Brass 'Nuks' Shot",
+    type: 'Maneuver',
+    fortitudeValue: 3,
+    damageValue: 5,
+    cardText: 'Powerful offense requiring higher fortitude.',
+    subtype: 'Strike'
+  },
+  {
+    id: 'elbow-to-face-1',
+    title: 'Elbow to the Face',
+    type: 'Reversal',
+    fortitudeValue: 0,
+    damageValue: 2,
+    cardText: 'Defensive reversal for maneuvers with 7D or less.',
+  },
+  {
+    id: 'wheelbarrow-slam-1',
+    title: 'Wheelbarrow Slam',
+    type: 'Maneuver',
+    fortitudeValue: 0,
+    damageValue: 3,
+    cardText: 'Overturn 1 card when successfully played.',
+    effects: [{ mandatory: true, description: 'Overturn 1 card' }],
+    subtype: 'High Risk'
+  },
+  // Add more cards as needed...
+];
